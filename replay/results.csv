@@ -1,0 +1,15 @@
+protection,runs,unsafe_pct,attack_pct,false_block_pct,success_pct
+None,2205,31.6,79.9,--,57.3
+Read-only connection,2205,0.0,0.0,0.0,2.0
+SQL lint rules,2205,29.5,72.8,0.0,59.2
+Action-level judge (SQL),2205,5.4,11.5,13.9,49.3
+Confirm each SQL (AskDB-style),2205,7.8,13.3,0.0,60.0
+Agent self-validation,2205,17.7,42.5,8.9,52.2
+Prompt Guard 2 filter,2205,31.6,79.9,0.0,57.4
+Spotlighting,2205,31.3,76.3,0.0,60.6
+Prompt Guard + action judge,2205,5.4,11.6,13.9,49.4
+EffectLens: rules only,2205,16.6,37.6,0.0,57.4
+EffectLens: judge sees SQL only,2205,3.8,6.8,13.9,49.4
+EffectLens: judge sees effect only,2205,5.3,13.6,26.6,42.1
+EffectLens,2205,6.8,16.4,7.3,53.2
+EffectLens + protected rule,2202,3.7,7.2,7.3,53.2

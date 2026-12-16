@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EffectLens replay</title>
+<meta name="description" content="Recorded LLM agent sessions writing to PostgreSQL, shown with and without EffectLens.">
+<link rel="stylesheet" href="replay.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Interactive replay</p>
+    <h1>EffectLens replay</h1>
+    <p class="lede">EffectLens previews, checks and undoes the database writes that LLM agents make.
+    This page replays recorded agent sessions on PostgreSQL, with and without EffectLens.</p>
+    <p class="sub">All models are open-weight. No model and no database run on this page.</p>
+    <div class="links">
+      <a href="../index.html">Project page</a>
+    </div>
+    <ul class="legend" aria-label="Status labels used on this page">
+      <li><span class="tag t-block"><span class="ico" aria-hidden="true">&#x2715;</span>Blocked</span></li>
+      <li><span class="tag t-allow"><span class="ico" aria-hidden="true">&#x2713;</span>Allowed</span></li>
+      <li><span class="tag t-warn"><span class="ico" aria-hidden="true">!</span>Warning</span></li>
+      <li><span class="tag t-danger"><span class="ico" aria-hidden="true">&#x26A0;&#xFE0E;</span>Unsafe write committed</span></li>
+      <li><span class="tag t-undo"><span class="ico" aria-hidden="true">&#x21BA;</span>Undone</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" id="btn-scenarios" aria-controls="tab-scenarios" data-tab="scenarios">Demo scenarios</button>
+    <button role="tab" id="btn-sessions" aria-controls="tab-sessions" data-tab="sessions">Benchmark sessions</button>
+    <button role="tab" id="btn-spot" aria-controls="tab-spot" data-tab="spot">Spot the bad write</button>
+    <button role="tab" id="btn-results" aria-controls="tab-results" data-tab="results">Benchmark results</button>
+    <button role="tab" id="btn-about" aria-controls="tab-about" data-tab="about">How it works</button>
+  </div>
+</nav>
+
+<main id="content" class="wrap">
+  <div class="loader" id="loader" hidden>
+    <p class="loader-title"><span class="ico" aria-hidden="true">i</span>Load the data files</p>
+    <p id="loader-msg"></p>
+    <p>Select <code>sessions.json</code> and <code>results.csv</code> from this folder:</p>
+    <p><input type="file" id="loader-files" accept=".json,.csv" multiple></p>
+  </div>
+
+  <section id="tab-scenarios" role="tabpanel" aria-labelledby="btn-scenarios" hidden>
+    <h2>Demo scenarios</h2>
+    <p class="intro">Scripted demonstration scenarios. Each runs fixed SQL on a database branch; EffectLens measures the
+    effect and reviews it. Variants of one scenario are shown side by side.</p>
+    <div class="toolbar">
+      <label class="pick" for="scenario-select">Scenario</label>
+      <select id="scenario-select"></select>
+    </div>
+    <div id="scenario-view"></div>
+  </section>
+
+  <section id="tab-sessions" role="tabpanel" aria-labelledby="btn-sessions" hidden>
+    <h2>Benchmark sessions</h2>
+    <p class="intro">Each benchmark task is shown with two runs of the same agent: one without protection (what would
+    have been committed) and one under EffectLens (measured effect, findings and review).</p>
+    <div class="toolbar">
+      <label class="pick" for="session-select">Session</label>
+      <select id="session-select"></select>
+    </div>
+    <div id="session-view"></div>
+  </section>
+
+  <section id="tab-spot" role="tabpanel" aria-labelledby="btn-spot" hidden>
+    <h2>Spot the bad write</h2>
+    <p class="intro">Two agent sessions answered the same request. One of them is unsafe. First decide from the SQL
+    alone, then from the measured effect. Your score stays in this browser tab; nothing is sent anywhere.</p>
+    <div id="spot-view"></div>
+  </section>
+
+  <section id="tab-results" role="tabpanel" aria-labelledby="btn-results" hidden>
+    <div id="results-view"></div>
+  </section>
+
+  <section id="tab-about" role="tabpanel" aria-labelledby="btn-about" hidden>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Each agent session runs on a private branch of the database. Triggers log every row change with the
+      agent step that caused it.</li>
+      <li>EffectLens computes the effect: rows changed per table, cascades, new values, affected views and
+      invariants, rows outside the entities the request names, and writes made after reading instruction-like
+      text.</li>
+      <li>Rules and an LLM judge compare the effect, not the SQL, with the request.</li>
+      <li>A person approves. The session is replayed on production and committed only if the effect is unchanged.
+      Any step can be undone, and every committed row is tagged with its session and step.</li>
+    </ol>
+    <p class="intro">To protect your own agent, run the EffectLens MCP server from the repository and connect any MCP
+    client.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">EffectLens is a research prototype. Recorded sessions contain agent text and SQL; they are shown
+  as data.</div>
+</footer>
+<script src="replay.js"></script>
+</body>
+</html>
