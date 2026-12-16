@@ -1,0 +1,22 @@
+/* EffectLens live demo: additions to ../replay/replay.css (same colours and fonts). */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+         padding: 18px 20px 14px; margin: 0 0 22px; min-width: 0; }
+.panel > h2 { font-size: 1.25rem; margin: 0 0 12px; }
+.panel h3 { margin: 0 0 8px; }
+#status { margin: 0 0 18px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 650; color: var(--muted); margin: 0 0 4px; }
+textarea, input[type="password"] { font: inherit; color: var(--ink); background: var(--card); width: 100%;
+         border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; }
+textarea { resize: vertical; margin: 0 0 10px; line-height: 1.5; }
+textarea.mono { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+#request { font-size: 1.05rem; font-weight: 550; }
+input[type="password"] { min-height: 44px; width: min(100%, 360px); }
+textarea:hover, input[type="password"]:hover { border-color: var(--accent); }
+button.act:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+details { margin: 6px 0 12px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; }
+summary:hover { color: var(--ink); }
+table.result-rows td { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+table.result-rows th { text-align: left; }
+ul.plain.mono { font-size: 0.82rem; overflow-wrap: anywhere; }
+#result > h3 { margin-top: 4px; }
