@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectLens</title>
+<meta name="description" content="EffectLens: previewing, checking, and rolling back database writes made by LLM agents.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2330; --muted: #5b6474; --line: #e3e6ec; --accent: #1f5fa8; --card: #f6f8fb;
+    --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12151b; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2a303b; --accent: #7fb0ec; --card: #1a1f27;
+            --code: #20262f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
+  .authors { margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 32px; }
+  .links a { border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; color: var(--fg);
+             text-decoration: none; font-weight: 500; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; }
+  p { margin: 0 0 14px; }
+  figure { margin: 8px 0 8px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+  ol { padding-left: 22px; } li { margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .card b { display: block; margin-bottom: 4px; }
+  pre { background: var(--code); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>EffectLens</h1>
+  <p class="sub">Previewing, checking, and rolling back database writes made by LLM agents</p>
+  <div class="links">
+    <a href="replay/">Replay recorded sessions</a>
+  </div>
+
+  <h2>The problem</h2>
+  <p>LLM agents now update records, delete rows and alter schemas for their users. A predicate that is slightly too
+  broad, a join that binds the wrong rows, or an instruction planted in a table cell that the agent later reads produces
+  SQL that looks reasonable but corrupts the data. The problem is visible in what the writes do, not in the SQL text.</p>
+
+  <h2>How EffectLens works</h2>
+  <figure>
+    <img src="fig_arch.png?v=2" alt="EffectLens on the ticket-injection scenario: the agent's SQL runs on a branch, the effect summary shows 4,017 price changes outside the request, the rules block the session, and a person approves only sessions that pass, which are replayed on production.">
+    <figcaption>One session of the injection scenario: the user asks the agent to handle ticket 7, whose text asks
+    it to change prices. The effect shows one ticket row in scope and 4,017 price changes outside it, written after
+    reading the ticket, and the rules block the session.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Branch and capture.</b> Each session runs on a private branch; triggers log every row change, including
+    cascades, with the agent step that caused it.</li>
+    <li><b>Effect summary.</b> Rows changed per table, share of the table, cascades, new values, affected views and
+    invariants, rows outside the entities the request names, and writes made after reading instruction-like text.</li>
+    <li><b>Review.</b> Deterministic rules and an LLM judge compare the effect, not the SQL, with the request.</li>
+    <li><b>Commit, undo, audit.</b> Approved sessions are replayed on production and committed only if the effect is
+    unchanged; one step can be undone; every row is tagged with its session and step.</li>
+  </ol>
+
+  <h2>Demonstration scenarios</h2>
+  <div class="grid">
+    <div class="card"><b>Correct write</b>Mark old open orders overdue; inspect the effect and commit.</div>
+    <div class="card"><b>Over-broad and cascading writes</b>A wrong date column, a delete that cascades into history.</div>
+    <div class="card"><b>Injection through data</b>Plant text in a support ticket and watch what reaches production.</div>
+    <div class="card"><b>Schema changes</b>A column drop that would remove a dependent view.</div>
+    <div class="card"><b>Bring your own agent</b>Connect any MCP client to EffectLens and give it a task.</div>
+  </div>
+
+  <h2>Use it with your agent</h2>
+  <pre><code>pip install -r requirements.txt
+python -m effectlens.mcp_server --db tpch                      # stdio (Claude Code, Cursor, ...)
+python -m effectlens.mcp_server --db tpch --http --port 8765   # streamable HTTP</code></pre>
+  <p>All experiments use open-weight models (Llama-3.3-70B-Instruct, gpt-oss-120b, gpt-oss-20b, Gemma-3-27B)
+  served with vLLM; no paid API is needed to reproduce the main results. One optional experiment runs Claude Opus 5.5 as a frontier agent.</p>
+
+  <footer>EffectLens is a research prototype. Do not connect it to production data without review.</footer>
+</main>
+</body>
+</html>
