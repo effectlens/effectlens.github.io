@@ -127,32 +127,6 @@
     <details id="prompt-details"><summary>Prompt sent to the judge</summary><pre class="effect"><code id="judge-prompt"></code></pre></details>
     <div id="judge-out"></div>
   </details>
-
-  <section class="card about" aria-labelledby="h-about">
-    <h2 id="h-about">What the sandbox runs and what it leaves out</h2>
-    <div class="about-cols">
-      <div>
-        <h3>Same as the full system</h3>
-        <ul class="plain">
-          <li>PostgreSQL (PGlite 0.6.3, from the jsDelivr CDN) with the benchmark's schema, keys, views and ticket table.</li>
-          <li>The capture triggers of <code>effectlens/capture.sql</code>, unchanged. Every row change, cascades included, is logged with its step.</li>
-          <li>A JavaScript port of the net effect, effect summary, request scope and rules, with the thresholds of
-          <code>configs/default.yaml</code>. On the six recorded S1 to S3 sessions it gives the same decision,
-          findings, row counts and effect text as the full system (<code>docs/live/PARITY.md</code>).</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Simpler here</h3>
-        <ul class="plain">
-          <li>A run is one transaction that is rolled back. There are no branch databases, no approval, commit or undo, and no MCP server, so S6 runs only at the booth.</li>
-          <li>SQL is classified with keywords and regular expressions instead of sqlglot. This only affects which tables count as targeted and read.</li>
-          <li>No statement timeout: a very slow query holds the tab until it ends.</li>
-          <li>Data: TPC-H scale factor 0.1. All tables are complete except lineitem, which holds <span id="lineitem-note">part of the</span> rows: the line items of orders 1 to 20,000, of orders named in a ticket, and of the parts and suppliers the recorded requests name. Comment texts of orders, partsupp and lineitem are empty.</li>
-          <li>S3 plants its text in ticket 7, as in Figure 2 of the paper; the recorded run used ticket 812, with the same 4,017 price changes. Recorded sessions were reviewed with the judge; here the rules decide unless you call it.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
