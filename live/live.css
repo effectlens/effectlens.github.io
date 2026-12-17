@@ -20,3 +20,26 @@ table.result-rows td { max-width: 40ch; overflow: hidden; text-overflow: ellipsi
 table.result-rows th { text-align: left; }
 ul.plain.mono { font-size: 0.82rem; overflow-wrap: anywhere; }
 #result > h3 { margin-top: 4px; }
+
+/* Browser sandbox: guided tour, attacker box, protection switch, figure-style result layout */
+ol.tour { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.tour-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface);
+             display: flex; flex-direction: column; min-width: 0; }
+.tour-card h3 { font-size: 1rem; margin: 0 0 6px; }
+ol.tour-steps { margin: 0 0 10px; padding-left: 1.2em; font-size: 0.92rem; line-height: 1.45; flex: 1; }
+ol.tour-steps li { margin: 0 0 4px; }
+.tour-card button { align-self: flex-start; }
+input[type="number"] { font: inherit; color: var(--ink); background: var(--card); width: 8em; min-height: 44px;
+         border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; }
+label.check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; min-height: 44px; }
+label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.toolbar.protect { flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 8px; }
+.fig2 { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin: 0 0 8px; }
+@media (min-width: 1000px) { .fig2 { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.fig2-col { min-width: 0; }
+.fig2-col > h4:first-child { margin-top: 0; }
+.marker { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em;
+          border-radius: 50%; background: var(--red); color: var(--card); font-size: 0.8em; font-weight: 700;
+          margin-right: 8px; vertical-align: 0.08em; }
+details.answer { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 6px 10px; }
+.fig2 table th, .fig2 table td { padding-left: 10px; padding-right: 10px; }
