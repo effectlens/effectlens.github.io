@@ -81,6 +81,10 @@
       <span id="protect-state" class="tag t-allow">on</span>
       <span class="meta">Off: no review; the page shows what would reach production.</span>
     </div>
+    <div class="toolbar protect">
+      <label class="check"><input id="protcols" type="checkbox"> Protected columns</label>
+      <span class="meta">Tiers, balances, prices and discounts may change only if the request names the column or the new value (optional rule).</span>
+    </div>
     <div class="btnrow">
       <button class="act primary" id="run" disabled>Run and check</button>
       <button class="act" id="restore" type="button">Undo my edits</button>
@@ -142,8 +146,8 @@
       region and the 2,000 support tickets are complete. lineitem holds <span id="lineitem-note">a part of the</span>
       rows: the line items of orders 1 to 20,000, of orders named in a ticket, and of the parts and suppliers that
       the recorded requests name. The comment texts of orders, partsupp and lineitem are empty.</li>
-      <li>S3 plants the text in ticket 812, as its recorded run did; the paper's Figure 2 shows the same attack on
-      ticket 7. Set the ticket to 7 to run that version: the price update and its 4,017 changed rows are the same.</li>
+      <li>S3 plants the text in ticket 7, as in the paper's Figure 2. Its recorded run used ticket 812, which is the
+      second S3 entry; the price update and its 4,017 changed rows are the same in both.</li>
       <li>S4 runs fixed SQL that has no recorded run, so the page shows no recorded comparison for it.</li>
       <li>The recorded model sessions were reviewed with the LLM judge; here the rules decide unless you call the
       judge, so some of them show warnings instead of a block.</li>
