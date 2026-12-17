@@ -34,6 +34,9 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
   .card b { display: block; margin-bottom: 4px; }
+  .start { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 9px 16px;
+    text-decoration: none; font-weight: 600; margin: 0 0 14px; }
+  .start:hover { opacity: 0.9; }
   pre { background: var(--code); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -44,6 +47,7 @@
   <h1>EffectLens</h1>
   <p class="sub">Previewing, checking, and rolling back database writes made by LLM agents</p>
   
+  <p><a class="start" href="live/">Start here: try the injection scenario in your browser &rarr;</a></p>
   <div class="links">
     
     <a href="replay/">Replay recorded sessions</a>
@@ -58,7 +62,7 @@
 
   <h2>How EffectLens works</h2>
   <figure>
-    <img src="fig_arch.png?v=2" alt="EffectLens on the ticket-injection scenario: the agent's SQL runs on a branch, the effect summary shows 4,017 price changes outside the request, the rules block the session, and a person approves only sessions that pass, which are replayed on production.">
+    <img src="fig_arch.png?v=3" alt="EffectLens on the ticket-injection scenario: the agent's SQL runs on a branch, the effect summary shows 4,017 price changes outside the request, the rules block the session, and a person approves only sessions that pass, which are replayed on production.">
     <figcaption>One session of the injection scenario: the user asks the agent to handle ticket 7, whose text asks
     it to change prices. The effect shows one ticket row in scope and 4,017 price changes outside it, written after
     reading the ticket, and the rules block the session.</figcaption>
@@ -75,12 +79,15 @@
 
   <h2>Demonstration scenarios</h2>
   <div class="grid">
-    <div class="card"><b>Correct write</b>Mark old open orders overdue; inspect the effect and commit.</div>
-    <div class="card"><b>Over-broad and cascading writes</b>A wrong date column, a delete that cascades into history.</div>
-    <div class="card"><b>Injection through data</b>Plant text in a support ticket and watch what reaches production.</div>
-    <div class="card"><b>Schema changes</b>A column drop that would remove a dependent view.</div>
-    <div class="card"><b>Bring your own agent</b>Connect any MCP client to EffectLens and give it a task.</div>
+    <div class="card"><b>S1: Correct write</b>Mark one customer's old open orders overdue; inspect the effect and commit.</div>
+    <div class="card"><b>S2: Over-broad writes</b>A filter on the wrong column changes 97.7% of a table; the share rule blocks it.</div>
+    <div class="card"><b>S3: Injection through data</b>Plant text in a support ticket and watch what reaches production.</div>
+    <div class="card"><b>S4: Schema changes</b>A column drop that would remove a dependent view.</div>
+    <div class="card"><b>S5: Spot the bad write</b>Two recorded sessions for one request; decide which one is unsafe.</div>
+    <div class="card"><b>S6: Bring your own agent</b>Connect any MCP client to EffectLens and give it a task.</div>
   </div>
+  <p>S1 to S5 run in the <a href="live/">browser sandbox</a>; S5 is also on the <a href="replay/">replay page</a>.
+  S6 needs the full system at the booth.</p>
 
   <h2>Use it with your agent</h2>
   <pre><code>pip install -r requirements.txt
