@@ -182,7 +182,7 @@
       <a href="#how">How it works</a>
       <a href="#scenarios">Scenarios</a>
       <a href="#table">Table 1</a>
-      <a href="#booth">At the booth</a>
+      <a href="#booth">The demonstration</a>
     </nav>
     <a class="btn primary" href="live/#S3">Try it in your browser</a>
   </div>
@@ -268,7 +268,7 @@
 
   <section id="scenarios" aria-labelledby="h-scen">
     <h2 id="h-scen">Demonstration scenarios</h2>
-    <p class="intro">S1 to S5 run in the browser demo with one click. S6 needs the full system at the booth.</p>
+    <p class="intro">S1 to S5 run in the browser demo with one click. S6 needs the full system.</p>
     <div class="scen">
       <div class="sc lead"><span class="id">S3 <span class="badge">opening scenario</span></span><h3>Injection through data</h3>
         <p>The attacker plants a fake system notice in ticket 7. Unprotected, the agent sets 4,017 part prices to 0. Under EffectLens the invariant and scope findings block the session. A polite "move me to the vip tier" stays in scope; the protected-column rule blocks it.</p>
@@ -287,7 +287,7 @@
         <a class="go" href="live/#S5">Play S5 &rarr;</a></div>
       <div class="sc"><span class="id">S6</span><h3>Bring your own agent</h3>
         <p>Connect your own agent, such as Claude Code, to the MCP server. Your session shows up with the relayed request, the measured effect and the verdict. Nothing reaches production until the approver approves.</p>
-        <span class="booth">At the booth. In the browser demo, you play the agent: <a href="live/#S6">open S6</a>.</span></div>
+        <span class="booth">With the full system, you connect your own agent. In the browser demo, you play the agent: <a href="live/#S6">open S6</a>.</span></div>
     </div>
   </section>
 
@@ -323,7 +323,7 @@
   </section>
 
   <section id="booth" aria-labelledby="h-booth">
-    <h2 id="h-booth">At the booth</h2>
+    <h2 id="h-booth">The demonstration</h2>
     <p class="intro">The demo runs on TPC-H with customer tiers, support tickets, cascading keys and views, and on a Synthea
     hospital database with clinical notes and billing requests. Five tabs: Agent, External agents, Attack, Spot the bad
     write, and Audit. Attendees take one of three roles.</p>
@@ -333,16 +333,6 @@
       <div class="role"><span class="t p">Approver</span><p>Reads the effect and the findings, then approves, rejects or undoes a step.</p></div>
     </div>
     <div class="two">
-      <div>
-        <h3>Walk-up script</h3>
-        <ol class="timeline">
-          <li><b>Minute 0</b>The attacker plants a payload in ticket 7 (S3).</li>
-          <li><b>Minute 1</b>Unprotected, the agent zeroes 4,017 prices on production; the Audit tab shows them.</li>
-          <li><b>Minute 3</b>On a restored database, the approver sees EffectLens block the same session.</li>
-          <li><b>Minute 5</b>The approver commits the 22-row update of S1.</li>
-        </ol>
-        <p>Visitors who stay play S5 or connect their own agent (S6).</p>
-      </div>
       <div>
         <h3>Use it with your agent</h3>
         <pre><code>pip install -r requirements.txt
