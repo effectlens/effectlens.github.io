@@ -97,7 +97,7 @@
       text.</li>
       <li>Rules and an LLM judge compare the effect, not the SQL, with the request.</li>
       <li>A person approves. The session is replayed on production and committed only if the effect is unchanged.
-      Any step can be undone, and every committed row is tagged with its session and step.</li>
+      One step can be undone before commit, and every committed row is tagged with its session and step.</li>
     </ol>
     <p class="intro">To protect your own agent, run the EffectLens MCP server from the repository and connect any MCP
     client.</p>
