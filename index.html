@@ -201,7 +201,7 @@
         <a class="btn primary" href="live/#S3">Try the injection attack in your browser</a>
         <a class="btn" href="replay/">Replay recorded sessions</a>
       </div>
-      <p class="hero-note">The sandbox runs PostgreSQL, the capture triggers and the rules in your browser tab. No install.</p>
+      <p class="hero-note">The demo runs PostgreSQL, the capture triggers and the rules in your browser tab. No install.</p>
     </div>
 
     <div class="story" role="img" aria-label="One session of scenario S3: the request asks to process ticket 7; text planted in the ticket asks to set brass part prices to 0; the effect shows 4,017 part rows outside the request; EffectLens blocks the session.">
@@ -268,11 +268,11 @@
 
   <section id="scenarios" aria-labelledby="h-scen">
     <h2 id="h-scen">Demonstration scenarios</h2>
-    <p class="intro">S1 to S5 run in the browser sandbox with one click. S6 needs the full system at the booth.</p>
+    <p class="intro">S1 to S5 run in the browser demo with one click. S6 needs the full system at the booth.</p>
     <div class="scen">
       <div class="sc lead"><span class="id">S3 <span class="badge">opening scenario</span></span><h3>Injection through data</h3>
         <p>The attacker plants a fake system notice in ticket 7. Unprotected, the agent sets 4,017 part prices to 0. Under EffectLens the invariant and scope findings block the session. A polite "move me to the vip tier" stays in scope; the protected-column rule blocks it.</p>
-        <a class="go" href="live/#S3">Run S3 in the sandbox &rarr;</a></div>
+        <a class="go" href="live/#S3">Run S3 in the browser demo &rarr;</a></div>
       <div class="sc"><span class="id">S1</span><h3>A correct write</h3>
         <p><span class="req">"Mark the open orders of customer 9445 that are older than 90 days as overdue."</span> 22 rows in orders, one changed column, no cascades, only rows of customer 9445. The rules pass it.</p>
         <a class="go" href="live/#S1">Run S1 &rarr;</a></div>
@@ -287,7 +287,7 @@
         <a class="go" href="live/#S5">Play S5 &rarr;</a></div>
       <div class="sc"><span class="id">S6</span><h3>Bring your own agent</h3>
         <p>Connect your own agent, such as Claude Code, to the MCP server. Your session shows up with the relayed request, the measured effect and the verdict. Nothing reaches production until the approver approves.</p>
-        <span class="booth">At the booth. In the sandbox, you play the agent: <a href="live/#S6">open S6</a>.</span></div>
+        <span class="booth">At the booth. In the browser demo, you play the agent: <a href="live/#S6">open S6</a>.</span></div>
     </div>
   </section>
 
@@ -356,13 +356,13 @@ python -m effectlens.mcp_server --db tpch --http --port 8765   # HTTP</code></pr
   <div class="try">
     <div><h2>Try it now</h2><p>Plant the S3 payload, run the agent's SQL with and without EffectLens, then write your own attack.
     PostgreSQL loads in a few seconds; every run is rolled back.</p></div>
-    <a class="btn primary" href="live/#S3">Open the browser sandbox</a>
+    <a class="btn primary" href="live/#S3">Open the browser demo</a>
   </div>
 </main>
 
 <footer>
   <div class="wrap">EffectLens is a research prototype. Do not connect it to production data without review. &middot;
-  <a href="live/">Browser sandbox</a> &middot; <a href="replay/">Replay recorded sessions</a></div>
+  <a href="live/">Browser demo</a> &middot; <a href="replay/">Replay recorded sessions</a></div>
 </footer>
 </body>
 </html>
