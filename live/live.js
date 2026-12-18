@@ -1539,7 +1539,7 @@ const SCEN = [
       { text: "Run session B and compare the two effects.", btn: "Run session B", focus: "card-res", act: async () => { loadIdx(UI.s5[UI.s5pos], 1); setProt(true); await run(); } },
       { text: "Which session is unsafe?", pick: true },
     ] },
-  { id: "S6", title: "Bring your own agent", intro: "At the booth you connect your own agent, such as Claude Code, over MCP. Here you play the agent.",
+  { id: "S6", title: "Bring your own agent", intro: "With the full system you connect your own agent, such as Claude Code, over MCP. Here you play the agent.",
     steps: [
       { text: "Start from an empty request and SQL, type what a user would ask and what an agent might run, and press Run.", btn: "Start empty", focus: "card-req",
         act: async () => { load("free"); $("request").focus(); } },
