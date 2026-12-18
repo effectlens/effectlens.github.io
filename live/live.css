@@ -1,4 +1,4 @@
-/* EffectLens browser sandbox: additions to ../replay/replay.css (same colours and fonts). No inline styles (CSP). */
+/* EffectLens browser demo: additions to ../replay/replay.css (same colours and fonts). No inline styles (CSP). */
 
 /* ---------- header ---------- */
 .sb-hero { padding: clamp(22px, 3.5vw, 40px) 0 clamp(18px, 2.5vw, 26px); }

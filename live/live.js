@@ -1960,7 +1960,7 @@ function unprotectedView(it, stmts, res, ms) {
   const smp = sampleRows(summ);
   if (smp.length) out.push(h("details", {}, h("summary", {}, "Sample committed rows"), ...smp));
   out.push(h("details", { open: stmts.length <= 4 }, h("summary", {}, `Agent steps (${stmts.length})`), h("div", { class: "steps-list" }, res.trace.map(stepView))));
-  out.push(h("p", { class: "meta" }, `Run in ${(ms / 1000).toFixed(1)} s. The sandbox rolls the transaction back, so the next run starts from the same data.`));
+  out.push(h("p", { class: "meta" }, `Run in ${(ms / 1000).toFixed(1)} s. The demo rolls the transaction back, so the next run starts from the same data.`));
   return out;
 }
 
