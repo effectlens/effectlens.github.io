@@ -1448,6 +1448,7 @@ function buildItems(demo) {
     variants: [{ label: "Empty", sql: [] }] });
   return items;
 }
+const scenName = (t) => String(t).replace(/\bS([1-6])\b/g, "Scenario $1");   // shown names: "Scenario 3"
 const scenOf = (it) => (it.key === "free" ? "S6" : it.unsafe !== undefined ? "S5" : (/^(S[1-4])/.exec(it.group || "") || [])[1] || null);
 const itemIdx = (key) => UI.items.findIndex((it) => it.key === key);
 const curItem = () => UI.items[Number($("item").value)];
@@ -1553,7 +1554,7 @@ const scenDef = (id) => SCEN.find((s) => s.id === id);
 function buildScenButtons() {
   $("scen").replaceChildren(...SCEN.map((s) => h("button", { type: "button", "data-id": s.id, "aria-pressed": "false",
     onclick: () => pickScenario(s.id, true) },
-    h("span", { class: "sid" }, s.id), h("span", { class: "stl" }, s.title), s.star ? h("span", { class: "star" }, s.star) : null)));
+    h("span", { class: "sid" }, scenName(s.id)), h("span", { class: "stl" }, s.title), s.star ? h("span", { class: "star" }, s.star) : null)));
 }
 function pickScenario(id, fromButton = false) {
   if (UI.scen !== id) { UI.done = new Set(); UI.gstep = 0; UI.s5pick = null; }
@@ -1582,7 +1583,7 @@ function renderGuide() {
     highlight("card-sql");
     return;
   }
-  const head = [h("h3", {}, `${s.id}: ${s.title}`), h("p", {}, s.intro)];
+  const head = [h("h3", {}, `${scenName(s.id)}: ${s.title}`), h("p", {}, s.intro)];
   if (s.id === "S5") {
     const it = UI.items[UI.s5[UI.s5pos]];
     head.push(h("p", {}, h("b", {}, `Pair ${UI.s5pos + 1} of ${UI.s5.length}: `), `"${it.request}"`));
@@ -2057,7 +2058,7 @@ export async function start() {
   const sel = $("item");
   const groups = new Map();
   UI.items.forEach((it, i) => {
-    if (!groups.has(it.group)) groups.set(it.group, h("optgroup", { label: it.group }));
+    if (!groups.has(it.group)) groups.set(it.group, h("optgroup", { label: scenName(it.group) }));
     groups.get(it.group).append(h("option", { value: String(i) }, it.label));
   });
   sel.replaceChildren(...groups.values());
