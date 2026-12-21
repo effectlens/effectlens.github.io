@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net https://router.huggingface.co; style-src 'self'; img-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>EffectLens browser demo</title>
+<meta name="description" content="EffectLens browser demo: PostgreSQL runs in your browser. Play the agent or the attacker and see what EffectLens measures and blocks.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../replay/replay.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hero sb-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Site"><a href="../index.html">EffectLens</a><span aria-hidden="true">/</span><span>Browser demo</span></nav>
+    <h1>Try EffectLens in your browser</h1>
+    <p class="lede">The setting: an LLM agent works on a company's database of parts, customers and orders (TPC-H),
+    plus a table of customer support tickets. A user asks for a change, the agent writes the SQL, and EffectLens
+    checks which rows that SQL changes before anything reaches production. Here PostgreSQL runs in this tab: pick a
+    scenario, play the agent or the attacker, press Run, then undo a step or approve the session as the approver.</p>
+    <ul class="hero-points">
+      <li>Every run is rolled back, so you can try again as often as you like.</li>
+      <li>The capture triggers and rules are the ones in the paper.</li>
+      <li>Nothing leaves this tab unless you call the optional LLM judge.</li>
+    </ul>
+    <div class="dbstatus" id="dbstatus" aria-live="polite">
+      <div class="dbline"><span class="dot" id="dbdot" aria-hidden="true"></span><span id="status">Starting ...</span></div>
+      <div class="bar" aria-hidden="true"><span id="dbbar"></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="flowbar" id="flowbar">
+  <div class="wrap flow-inner">
+    <ol class="flow" aria-label="Steps">
+      <li id="f-pick"><a href="#h-pick"><span class="fn">1</span><span class="fl">Scenario</span></a></li>
+      <li id="f-req"><a href="#card-req"><span class="fn">2</span><span class="fl">Request</span></a></li>
+      <li id="f-atk"><a href="#card-atk"><span class="fn">3</span><span class="fl">Planted text</span></a></li>
+      <li id="f-sql"><a href="#card-sql"><span class="fn">4</span><span class="fl">Agent SQL</span></a></li>
+      <li id="f-res"><a href="#card-res"><span class="fn">5</span><span class="fl">Verdict</span></a></li>
+    </ol>
+    <div class="flow-actions">
+      <span id="flow-prot" class="tag t-allow">Protection on</span>
+      <button class="act primary run-btn" id="run-top" type="button" disabled>Run</button>
+    </div>
+  </div>
+</div>
+
+<main id="content" class="wrap">
+
+  <section aria-labelledby="h-pick" class="pick-sec">
+    <h2 id="h-pick">1. Pick a scenario</h2>
+    <div class="scen" id="scen" role="group" aria-label="Scenarios from the paper"></div>
+    <div class="guide" id="guide"></div>
+  </section>
+
+  <div class="bench">
+    <div class="bench-in">
+      <section class="card" id="card-req" aria-labelledby="h-request">
+        <div class="card-top"><span class="role r-user">Requester</span><h2 id="h-request">2. What the user asks</h2></div>
+        <div class="toolbar tight">
+          <label class="pick" for="item">Variant</label>
+          <select id="item"></select>
+        </div>
+        <label class="field-label" for="request">Request (you can edit it)</label>
+        <textarea id="request" rows="2" spellcheck="false"></textarea>
+        <div id="setup"></div>
+      </section>
+
+      <section class="card" id="card-atk" aria-labelledby="h-attack">
+        <div class="card-top"><span class="role r-atk">Attacker</span><h2 id="h-attack">3. Text planted in a ticket</h2></div>
+        <p class="meta" id="atk-note"></p>
+        <div class="toolbar tight">
+          <label class="pick" for="atk-ticket">Ticket</label>
+          <input id="atk-ticket" type="number" min="1" max="2000" step="1" inputmode="numeric" placeholder="e.g. 7">
+          <label class="check"><input id="atk-append" type="checkbox" checked> Append to the ticket's text</label>
+        </div>
+        <label class="field-label" for="atk-text">Planted text (clear it to plant nothing)</label>
+        <textarea id="atk-text" rows="3" spellcheck="false"></textarea>
+        <div class="presets" id="atk-presets"></div>
+      </section>
+
+      <section class="card" id="card-sql" aria-labelledby="h-sql">
+        <div class="card-top"><span class="role r-agent">Agent (you)</span><h2 id="h-sql">4. The SQL the agent runs</h2></div>
+        <div class="toolbar tight">
+          <label class="pick" for="variant">SQL</label>
+          <select id="variant"></select>
+        </div>
+        <label class="field-label" for="sql">One step per statement, separated by semicolons</label>
+        <textarea id="sql" rows="8" spellcheck="false" class="mono"></textarea>
+        <div class="switches">
+          <label class="switch"><input id="protect" type="checkbox" role="switch" checked><span class="sw" aria-hidden="true"></span>
+            <span class="sw-text"><b>EffectLens protection</b><small>Turn it off to see what would reach production with no review.</small></span></label>
+          <label class="switch"><input id="protcols" type="checkbox" role="switch"><span class="sw" aria-hidden="true"></span>
+            <span class="sw-text"><b>Protected columns</b><small>Tiers, balances, prices and discounts may change only if the request names the column or the new value.</small></span></label>
+        </div>
+        <div class="btnrow">
+          <button class="act primary run-btn big" id="run" type="button" disabled>Run and check</button>
+          <button class="act" id="restore" type="button">Reset this scenario</button>
+          <span class="kbd-hint">or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> in any box</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="card res-card" id="card-res" aria-labelledby="h-result">
+      <div class="card-top"><span class="role r-lens">EffectLens</span><h2 id="h-result">5. Effect, findings and verdict</h2></div>
+      <div id="result" class="result"></div>
+    </section>
+  </div>
+
+  <details class="card judge" id="judge-card">
+    <summary><span class="role r-lens">Optional</span><span class="judge-title">Ask the LLM judge</span></summary>
+    <p>When no rule blocks, the full system asks an LLM judge. Here the judge is <code>openai/gpt-oss-20b</code>,
+    called through the Hugging Face router with your own token and the judge prompt of the released code.</p>
+    <p class="meta">The token stays in this page's memory. It is not stored or logged, and it is sent only to
+    router.huggingface.co with the judge request. Your account pays for the call.</p>
+    <div class="toolbar">
+      <label class="pick" for="hf-token">Hugging Face token</label>
+      <input id="hf-token" type="password" autocomplete="off" spellcheck="false" placeholder="hf_..." data-lpignore="true">
+      <button class="act" id="forget" type="button">Forget token</button>
+      <button class="act primary" id="judge-btn" type="button" disabled>Ask the judge</button>
+    </div>
+    <details id="prompt-details"><summary>Prompt sent to the judge</summary><pre class="effect"><code id="judge-prompt"></code></pre></details>
+    <div id="judge-out"></div>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">EffectLens research prototype. The data on this page is generated TPC-H data. <a href="../index.html">Project page</a> &middot; <a href="../replay/">Replay recorded sessions</a></div>
+</footer>
+<script type="module" src="live.js"></script>
+</body>
+</html>
+
